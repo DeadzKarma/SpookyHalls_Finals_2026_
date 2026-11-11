@@ -56,7 +56,10 @@ public class FirstPersonController : MonoBehaviour
                 move -= transform.right;
             if (Keyboard.current.dKey.isPressed)
                 move += transform.right;
+
+            //Debug.DrawRay(transform.position, move, Color.magenta);
             //I reduce my total movement to 1 and then multiply it by my speed
+            //Debug.DrawRay(transform.position + (Vector3.up * .1f), move.normalized, Color.black);
             move = move.normalized * WalkSpeed;
             
             //If I hit jump and am on the ground, I jump

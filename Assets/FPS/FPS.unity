@@ -603,6 +603,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.38437748, y: 4.185657, z: 8.613253}
   m_Center: {x: 10.959822, y: 1.592829, z: 7.866193}
+--- !u!1 &64696696 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6636865365902057574, guid: 1d709fa2c0bfeb1409d6ba2b4f5361f3, type: 3}
+  m_PrefabInstance: {fileID: 241348344}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &64696700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64696696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c0be2b5e58765141b5baeb68a0072d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PopUps
+  loadScene: 
 --- !u!1001 &67751897
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2192,6 +2210,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1d709fa2c0bfeb1409d6ba2b4f5361f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 438721252}
+    - targetCorrespondingSourceObject: {fileID: -6636865365902057574, guid: 1d709fa2c0bfeb1409d6ba2b4f5361f3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 64696700}
   m_SourcePrefab: {fileID: 100100000, guid: 1d709fa2c0bfeb1409d6ba2b4f5361f3, type: 3}
 --- !u!1 &268663394
 GameObject:
@@ -8937,6 +8958,10 @@ PrefabInstance:
       propertyPath: healthBar
       value: 
       objectReference: {fileID: 1898942979}
+    - target: {fileID: 8995331908722843939, guid: 537c0a219f1597640a3b6ee91e1e82a0, type: 3}
+      propertyPath: spawnPoint
+      value: 
+      objectReference: {fileID: 646725358}
     - target: {fileID: 9157148064114290695, guid: 537c0a219f1597640a3b6ee91e1e82a0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

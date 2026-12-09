@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class PopUps : MonoBehaviour
+public class Win : MonoBehaviour
 {
 
     public string loadScene;

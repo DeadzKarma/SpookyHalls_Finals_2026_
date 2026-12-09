@@ -14,6 +14,8 @@ public class NPCController : MonoBehaviour
     public float bulletSpeed;
     [SerializeField] Healthbar healthBar;
     [SerializeField] float health, maxHealth = 2f;
+    [SerializeField] private float timer = 5;
+    private float bulletTime;
 
     void Start()
     {
@@ -23,11 +25,23 @@ public class NPCController : MonoBehaviour
        
     }
 
+    void ShootPlayer()
+    {
+        bulletTime -= Time.deltaTime;
+        if (bulletTime > 0) return;
+        bulletTime = timer;
+        GameObject bulletObj = Instantiate(buletPrefab) as GameObject;
+    }
+
     private void Awake()
     {
         healthBar = GetComponentInChildren<Healthbar>();
     }
 
+    public void Update()
+    {
+        ShootPlayer();
+    }
 
     public void FixedUpdate()
     {

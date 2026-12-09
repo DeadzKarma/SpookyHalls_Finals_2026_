@@ -30,5 +30,16 @@ public class Projectile3DController : MonoBehaviour
         }
         //If I hit anything, I despawn
         Destroy(gameObject);
+      
     }
+   
+    private void OnTriggerEnter(Collider collision)
+    {
+
+        if (collision.gameObject.tag == "Enemy")
+        {
+            collision.gameObject.GetComponent<Healthbar>().UpdateHealthBar(-1);
+        }
+    }
+
 }

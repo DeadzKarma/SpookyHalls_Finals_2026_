@@ -1,5 +1,6 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TextFollow : MonoBehaviour
 {
@@ -33,7 +34,12 @@ public class TextFollow : MonoBehaviour
     {
         HealthText.text = "Health: " + Health;
     }
+    public void Die()
+    {
+        SceneManager.LoadScene("You Loose");
+    }
+
 }
-   
-    
+
+
 

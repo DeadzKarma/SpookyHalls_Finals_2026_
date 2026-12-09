@@ -1,15 +1,14 @@
 using UnityEngine;
-using UnityEgine.SceneManagement;
+using UnityEngine.SceneManagement;
 
 public class PopUps : MonoBehaviour
 {
-  private string winSceneName = "You Win";
+
+    public string loadScene;
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
-        {
-            sceneManager.LoadScene(You Win);
-        }
+        SceneManager.LoadScene("You Win");
     }
 }

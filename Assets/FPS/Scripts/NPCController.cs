@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class NPCController : MonoBehaviour
 {
@@ -16,6 +17,9 @@ public class NPCController : MonoBehaviour
     [SerializeField] float health, maxHealth = 2f;
     [SerializeField] private float timer = 5;
     private float bulletTime;
+    public int Score = 0;
+    public int Health = 5;
+
 
     void Start()
     {
@@ -50,21 +54,38 @@ public class NPCController : MonoBehaviour
         //Debug.DrawRay(transform.position, releaseSpeed, Color.magenta);
     }
 
-    public void TakeDamage(float damageAmount)
+    private void OnCollisionEnter(Collision other)
     {
-        health -= damageAmount;
-        healthBar.UpdateHealthBar(health, maxHealth);
-        if (health <= 0)
+        if (other.gameObject.CompareTag("Hazard"))
         {
-            Die();
+            //take damage
+            Health--;
+            //check to see if health is 0 or lower
+            UpdateHealth();
+            if (Health <= 0)
+            {
+                //Run your 'you lose' function!
+                Die();
+            }
         }
+    }  
+
+        public void UpdateScore()
+    {
+        ScoreText.text = "Score: " + Score;
     }
+
+    public void UpdateHealth()
+    {
+        healthBar.UpdateHealthBar(health, maxHealth);
+    }
+
 
     void Die()
     {
-        Destroy(gameObject);
+      Destroy(gameObject);
     }
-   
+ 
 }
 
 

@@ -8,11 +8,8 @@ public class Healthbar : MonoBehaviour
 
     public void UpdateHealthBar(float currentValue, float maxValue)
     {
-        //slider.value = currentValue / maxValue;
+        slider.value = currentValue;
     }
 
-    internal void UpdateHealthBar(int v)
-    {
-        throw new NotImplementedException();
-    }
+  
 }

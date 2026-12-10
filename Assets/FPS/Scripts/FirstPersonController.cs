@@ -37,7 +37,6 @@ public class FirstPersonController : MonoBehaviour
 
     }
 
-
     void Update()
     {
         //If my mouse goes left/right my body moves left/right
@@ -102,6 +101,7 @@ public class FirstPersonController : MonoBehaviour
             //Add it to the list
         if (!Floors.Contains(other.gameObject))
             Floors.Add(other.gameObject);
+
         if (other.gameObject.CompareTag("Enemy"))
         {
             //take damage
@@ -114,6 +114,16 @@ public class FirstPersonController : MonoBehaviour
                 Die();
             }
         }
+
+        NPCController NPCController = other.gameObject.GetComponent<NPCController>();
+        //If it does, run the code block belows
+        if (NPCController != null)
+        {
+            Score++;
+            //And then update the game's score text
+            UpdateScore();
+        }
+
     }
 
     private void OnCollisionExit(Collision other)

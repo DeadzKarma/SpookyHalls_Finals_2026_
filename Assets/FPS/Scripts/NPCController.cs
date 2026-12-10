@@ -17,7 +17,6 @@ public class NPCController : MonoBehaviour
     private float bulletTime;
     public Transform spawnPoint;
 
-
     void Start()
     {
         health = maxHealth;
@@ -31,8 +30,8 @@ public class NPCController : MonoBehaviour
         bulletTime -= Time.deltaTime;
         if (bulletTime > 0) return;
         bulletTime = timer;
-        GameObject bulletObj = Instantiate(buletPrefab, spawnPoint.transform.position,spawnPoint.transform.rotation) as GameObject;
-
+        GameObject bulletObj = Instantiate(buletPrefab, spawnPoint.transform.position, spawnPoint.transform.rotation) as GameObject;
+        bulletObj.transform.position = (0, 0, 3);
     }
 
     private void Awake()
@@ -44,22 +43,12 @@ public class NPCController : MonoBehaviour
     {
         ShootPlayer();
     }
-    private float Distance()
-    {
-        return Vector3.Distance(player.position, spawnPoint.position);
-    }
-
+  
 
     void FixedUpdate()
     {
         Vector3 deltaToPlayer = (player.position - spawnPoint.position).normalized;
         Vector3 releaseSpeed = deltaToPlayer * bulletSpeed;
-        //Debug.DrawRay(transform.position, releaseSpeed, Color.magenta);
-
-        if (Distance() < 5f)
-        {
-            ShootPlayer();
-        }
     }
 
     private void OnCollisionEnter(Collision other)
@@ -68,13 +57,13 @@ public class NPCController : MonoBehaviour
         {
             maxHealth--;
             UpdateHealth();
+            healthBar.UpdateHealthBar(health, maxHealth);
             if (maxHealth <= 0)
             {
                 Die();
             }
         }
     }
-
 
     public void UpdateHealth()
     {

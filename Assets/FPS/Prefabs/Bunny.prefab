@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8995331908722843939}
   - component: {fileID: 7753277163261846799}
   - component: {fileID: 8547024060315349254}
+  - component: {fileID: 2079806638261386818}
   m_Layer: 0
   m_Name: Bunny
   m_TagString: Enemy
@@ -110,14 +111,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b43fe8c0bfe47df44b33a9f79c6de3bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCController
-  buletPrefab: {fileID: 7720938783441654781, guid: 75d232558b18556419d141418458d079, type: 3}
-  firePoint: {fileID: 0}
+  buletPrefab: {fileID: 5435038513906956, guid: 93d620c1adc36d741959ae6de54359aa, type: 3}
   player: {fileID: 0}
-  bulletSpeed: 3
+  bulletSpeed: 2
   healthBar: {fileID: 0}
   health: 2
   maxHealth: 2
   timer: 2
+  spawnPoint: {fileID: 0}
 --- !u!54 &7753277163261846799
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -196,3 +197,24 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!65 &2079806638261386818
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4319998336705989688}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 11.111085, y: 16.599998, z: 0.09362574}
+  m_Center: {x: 9.580112e-17, y: 0, z: 0.00042133778}

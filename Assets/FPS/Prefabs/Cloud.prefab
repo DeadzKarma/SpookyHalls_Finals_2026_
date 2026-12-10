@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3381148027002786075}
   - component: {fileID: 2824125735143792201}
   - component: {fileID: 3926848283811069864}
+  - component: {fileID: 2656221403400314436}
   m_Layer: 0
   m_Name: Cloud
   m_TagString: Enemy
@@ -105,13 +106,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b43fe8c0bfe47df44b33a9f79c6de3bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCController
-  buletPrefab: {fileID: 7720938783441654781, guid: 75d232558b18556419d141418458d079, type: 3}
-  firePoint: {fileID: 3773792204339742636}
+  buletPrefab: {fileID: 5435038513906956, guid: 93d620c1adc36d741959ae6de54359aa, type: 3}
   player: {fileID: 0}
-  bulletSpeed: 3
+  bulletSpeed: 2
   healthBar: {fileID: 0}
   health: 2
   maxHealth: 2
+  timer: 5
+  spawnPoint: {fileID: 0}
 --- !u!54 &3926848283811069864
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -139,3 +141,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!65 &2656221403400314436
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6701373586329280414}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 14.151385, y: 10.7699995, z: 0.08237786}
+  m_Center: {x: 6.8144256e-16, y: 0, z: 0.0023936462}

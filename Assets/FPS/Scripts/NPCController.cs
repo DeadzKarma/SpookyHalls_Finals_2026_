@@ -8,17 +8,14 @@ using UnityEngine.SocialPlatforms.Impl;
 
 public class NPCController : MonoBehaviour
 {
-    public static event Action<NPCController> OnEnemyKilled;
     public GameObject buletPrefab;
-    public Transform firePoint;
     public Transform player;
     public float bulletSpeed;
     [SerializeField] Healthbar healthBar;
     [SerializeField] float health, maxHealth = 2f;
     [SerializeField] private float timer = 5;
     private float bulletTime;
-    public int Score = 0;
-    public int Health = 5;
+    public Transform spawnPoint;
 
 
     void Start()
@@ -34,7 +31,8 @@ public class NPCController : MonoBehaviour
         bulletTime -= Time.deltaTime;
         if (bulletTime > 0) return;
         bulletTime = timer;
-        GameObject bulletObj = Instantiate(buletPrefab) as GameObject;
+        GameObject bulletObj = Instantiate(buletPrefab, spawnPoint.transform.position,spawnPoint.transform.rotation) as GameObject;
+
     }
 
     private void Awake()
@@ -46,40 +44,42 @@ public class NPCController : MonoBehaviour
     {
         ShootPlayer();
     }
-
-    public void FixedUpdate()
+    private float Distance()
     {
-        Vector3 deltaToPlayer = (player.position - firePoint.position).normalized;
+        return Vector3.Distance(player.position, spawnPoint.position);
+    }
+
+
+    void FixedUpdate()
+    {
+        Vector3 deltaToPlayer = (player.position - spawnPoint.position).normalized;
         Vector3 releaseSpeed = deltaToPlayer * bulletSpeed;
         //Debug.DrawRay(transform.position, releaseSpeed, Color.magenta);
+
+        if (Distance() < 5f)
+        {
+            ShootPlayer();
+        }
     }
 
     private void OnCollisionEnter(Collision other)
     {
-        if (other.gameObject.CompareTag("Hazard"))
+        if (other.gameObject.CompareTag("Bullet"))
         {
-            //take damage
-            Health--;
-            //check to see if health is 0 or lower
+            maxHealth--;
             UpdateHealth();
-            if (Health <= 0)
+            if (maxHealth <= 0)
             {
-                //Run your 'you lose' function!
                 Die();
             }
         }
-    }  
-
-        public void UpdateScore()
-    {
-        ScoreText.text = "Score: " + Score;
     }
+
 
     public void UpdateHealth()
     {
         healthBar.UpdateHealthBar(health, maxHealth);
     }
-
 
     void Die()
     {

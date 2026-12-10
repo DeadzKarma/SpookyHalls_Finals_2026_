@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class FirstPersonController : MonoBehaviour
 {
@@ -19,17 +21,23 @@ public class FirstPersonController : MonoBehaviour
     
     //A list of all the solid objects I'm currently touching
     public List<GameObject> Floors;
+    public TextMeshProUGUI ScoreText;
+    public TextMeshProUGUI HealthText;
+    public int Score = 0;
+    public int Health = 10;
 
-    
-    
+
     void Start()
     {
         //Turn off my mouse and lock it to center screen
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        UpdateScore();
+        UpdateHealth();
+
     }
 
-    
+
     void Update()
     {
         //If my mouse goes left/right my body moves left/right
@@ -94,6 +102,18 @@ public class FirstPersonController : MonoBehaviour
             //Add it to the list
         if (!Floors.Contains(other.gameObject))
             Floors.Add(other.gameObject);
+        if (other.gameObject.CompareTag("Enemy"))
+        {
+            //take damage
+            Health--;
+            //check to see if health is 0 or lower
+            UpdateHealth();
+            if (Health <= 0)
+            {
+                //Run your 'you lose' function!
+                Die();
+            }
+        }
     }
 
     private void OnCollisionExit(Collision other)
@@ -101,4 +121,19 @@ public class FirstPersonController : MonoBehaviour
         //When I stop touching something, remove it from the list of things I'm touching
         Floors.Remove(other.gameObject);
     }
+
+         public void UpdateScore()
+    {
+        ScoreText.text = "Score: " + Score;
+    }
+
+    public void UpdateHealth()
+    {
+        HealthText.text = "Health: " + Health;
+    }
+    public void Die()
+    {
+        SceneManager.LoadScene("You Loose");
+    }
+
 }

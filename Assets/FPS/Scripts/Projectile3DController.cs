@@ -32,14 +32,5 @@ public class Projectile3DController : MonoBehaviour
         Destroy(gameObject);
       
     }
-   
-    private void OnTriggerEnter(Collider collision)
-    {
-
-        if (collision.gameObject.tag == "Enemy")
-        {
-            collision.gameObject.GetComponent<Healthbar>().UpdateHealthBar(-1);
-        }
-    }
 
 }

@@ -18,6 +18,7 @@ public class NPCController : MonoBehaviour
     private float bulletTime;
     public Transform spawnPoint;
     public int pointsWorth = 10;
+    public float shootRange = 15f;
 
     private void Awake()
     {
@@ -39,6 +40,11 @@ public class NPCController : MonoBehaviour
 
     void ShootPlayer()
     {
+        if (player == null) return;
+
+        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+        if (distanceToPlayer > shootRange) return;
+
         bulletTime -= Time.deltaTime;
         if (bulletTime > 0) return;
         bulletTime = timer;
@@ -88,9 +94,9 @@ public class NPCController : MonoBehaviour
 
     void Die()
     {
-        if (ScoreManager.instance != null)
+        if (Score.instance != null)
         {
-            ScoreManager.instance.AddScore(pointsWorth);
+            Score.instance.AddScore(pointsWorth);
         }
 
         Destroy(gameObject);

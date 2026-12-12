@@ -1,11 +1,13 @@
+using TMPro; 
 using UnityEngine;
-using TMPro; // Remove this line if you are not using TextMeshPro UI yet
+using UnityEngine.SceneManagement;
 
-public class ScoreManager : MonoBehaviour
+public class Score : MonoBehaviour
 {
-    public static ScoreManager instance;
+    public static Score instance;
     public int score = 0;
-    public TextMeshProUGUI scoreText; // Optional: drag your UI text here
+    public TextMeshProUGUI scoreText;
+    public static int totalScore = 0;
 
     void Awake()
     {
@@ -13,15 +15,46 @@ public class ScoreManager : MonoBehaviour
         instance = this;
     }
 
-    public void AddScore(int points)
+    void OnEnable()
     {
-        score += points;
-        Debug.Log("Player Score: " + score);
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
 
-        // Update UI text if assigned
-        if (scoreText != null)
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "You Win")
         {
-            scoreText.text = "Score: " + score;
+            GameObject textObj = GameObject.Find("FinalScoreText");
+            if (textObj != null)
+            {
+                textObj.GetComponent<TextMeshProUGUI>().text = "Final Score: " + totalScore;
+            }
         }
     }
+    void Start()
+    {
+        UpdateUI();
+    }
+
+    public void AddScore(int points)
+    {
+        totalScore += points;
+        UpdateUI();
+        score += points;
+        Debug.Log("Player Score: " + score);
+    }
+
+    void UpdateUI()
+    {
+        if (scoreText != null)
+        {
+            scoreText.text = "Score: " + totalScore;
+        }
+    }
+
 }

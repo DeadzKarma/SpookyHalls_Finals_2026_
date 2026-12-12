@@ -149,6 +149,7 @@ MonoBehaviour:
   timer: 5
   spawnPoint: {fileID: 0}
   pointsWorth: 10
+  shootRange: 10
 --- !u!65 &3698216816337821425
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -21,7 +21,6 @@ public class FirstPersonController : MonoBehaviour
     
     //A list of all the solid objects I'm currently touching
     public List<GameObject> Floors;
-    public TextMeshProUGUI ScoreText;
     public TextMeshProUGUI HealthText;
     public int Score = 0;
     public int Health = 10;
@@ -32,7 +31,7 @@ public class FirstPersonController : MonoBehaviour
         //Turn off my mouse and lock it to center screen
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        UpdateScore();
+      
         UpdateHealth();
 
     }
@@ -102,7 +101,7 @@ public class FirstPersonController : MonoBehaviour
         if (!Floors.Contains(other.gameObject))
             Floors.Add(other.gameObject);
 
-        if (other.gameObject.CompareTag("Enemy"))
+        if (other.gameObject.CompareTag("Enemy Bullet"))
         {
             //take damage
             Health--;
@@ -115,26 +114,12 @@ public class FirstPersonController : MonoBehaviour
             }
         }
 
-        NPCController NPCController = other.gameObject.GetComponent<NPCController>();
-        //If it does, run the code block belows
-        if (NPCController != null)
-        {
-            Score++;
-            //And then update the game's score text
-            UpdateScore();
-        }
-
     }
 
     private void OnCollisionExit(Collision other)
     {
         //When I stop touching something, remove it from the list of things I'm touching
         Floors.Remove(other.gameObject);
-    }
-
-         public void UpdateScore()
-    {
-        ScoreText.text = "Score: " + Score;
     }
 
     public void UpdateHealth()

@@ -8,14 +8,21 @@ using UnityEngine.SocialPlatforms.Impl;
 
 public class NPCController : MonoBehaviour
 {
-    public GameObject buletPrefab;
+    public GameObject EnemyBullet;
     public Transform player;
+    public Transform Enemy;
     public float bulletSpeed;
     [SerializeField] Healthbar healthBar;
     [SerializeField] float health, maxHealth = 2f;
     [SerializeField] private float timer = 5;
     private float bulletTime;
     public Transform spawnPoint;
+    public int pointsWorth = 10;
+
+    private void Awake()
+    {
+        healthBar = GetComponentInChildren<Healthbar>();
+    }
 
     void Start()
     {
@@ -25,40 +32,49 @@ public class NPCController : MonoBehaviour
        
     }
 
+    public void Update()
+    {
+        ShootPlayer();
+    }
+
     void ShootPlayer()
     {
         bulletTime -= Time.deltaTime;
         if (bulletTime > 0) return;
         bulletTime = timer;
-        GameObject bulletObj = Instantiate(buletPrefab, spawnPoint.transform.position, spawnPoint.transform.rotation) as GameObject;
-        bulletObj.transform.position = (0, 0, 3);
-    }
 
-    private void Awake()
-    {
-        healthBar = GetComponentInChildren<Healthbar>();
-    }
+        if (EnemyBullet == null || spawnPoint == null || player == null) return;
 
-    public void Update()
-    {
-        ShootPlayer();
+        Vector3 direction = (player.position - spawnPoint.position).normalized;
+        Quaternion lookRotation = Quaternion.LookRotation(direction);
+
+        GameObject bulletObj = Instantiate(EnemyBullet, spawnPoint.position, lookRotation);
+        Rigidbody bulletRig = bulletObj.GetComponent<Rigidbody>();
+        if (bulletRig != null)
+        {
+            bulletRig.AddForce(direction * bulletSpeed, ForceMode.Impulse);
+        }
+
+        Destroy(bulletObj, 20f);
     }
-  
 
     void FixedUpdate()
     {
-        Vector3 deltaToPlayer = (player.position - spawnPoint.position).normalized;
+        if (player == null) return;
+
+        Vector3 deltaToPlayer = (player.position - Enemy.position).normalized;
         Vector3 releaseSpeed = deltaToPlayer * bulletSpeed;
+        //Debug.DrawRay(transform.position, releaseSpeed, Color.magenta);
     }
 
     private void OnCollisionEnter(Collision other)
     {
         if (other.gameObject.CompareTag("Bullet"))
         {
-            maxHealth--;
+            health--;
             UpdateHealth();
             healthBar.UpdateHealthBar(health, maxHealth);
-            if (maxHealth <= 0)
+            if (health <= 0)
             {
                 Die();
             }
@@ -72,7 +88,12 @@ public class NPCController : MonoBehaviour
 
     void Die()
     {
-      Destroy(gameObject);
+        if (ScoreManager.instance != null)
+        {
+            ScoreManager.instance.AddScore(pointsWorth);
+        }
+
+        Destroy(gameObject);
     }
  
 }
